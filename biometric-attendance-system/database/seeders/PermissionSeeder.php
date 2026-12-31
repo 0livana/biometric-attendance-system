@@ -23,15 +23,43 @@ class PermissionSeeder extends Seeder
             ['name' => 'Manage Permissions', 'slug' => 'permissions.manage', 'module' => 'Access Control'],
 
             // Institutional management
+            ['name' => 'View Faculties', 'slug' => 'faculties.view', 'module' => 'Institution'],
+            ['name' => 'Create Faculties', 'slug' => 'faculties.create', 'module' => 'Institution'],
+            ['name' => 'Edit Faculties', 'slug' => 'faculties.edit', 'module' => 'Institution'],
             ['name' => 'Manage Faculties', 'slug' => 'faculties.manage', 'module' => 'Institution'],
+
+            ['name' => 'View Departments', 'slug' => 'departments.view', 'module' => 'Institution'],
+            ['name' => 'Create Departments', 'slug' => 'departments.create', 'module' => 'Institution'],
+            ['name' => 'Edit Departments', 'slug' => 'departments.edit', 'module' => 'Institution'],
             ['name' => 'Manage Departments', 'slug' => 'departments.manage', 'module' => 'Institution'],
+
+            ['name' => 'View Programmes', 'slug' => 'programmes.view', 'module' => 'Institution'],
+            ['name' => 'Create Programmes', 'slug' => 'programmes.create', 'module' => 'Institution'],
+            ['name' => 'Edit Programmes', 'slug' => 'programmes.edit', 'module' => 'Institution'],
             ['name' => 'Manage Programmes', 'slug' => 'programmes.manage', 'module' => 'Institution'],
+
+            ['name' => 'View Academic Levels', 'slug' => 'levels.view', 'module' => 'Institution'],
             ['name' => 'Manage Academic Levels', 'slug' => 'levels.manage', 'module' => 'Institution'],
 
-            // Academic management
+            // Academic sessions
+            ['name' => 'View Academic Sessions', 'slug' => 'sessions.view', 'module' => 'Academics'],
             ['name' => 'Manage Academic Sessions', 'slug' => 'sessions.manage', 'module' => 'Academics'],
+
+            // Semesters
+            ['name' => 'View Semesters', 'slug' => 'semesters.view', 'module' => 'Academics'],
+            ['name' => 'Manage Semesters', 'slug' => 'semesters.manage', 'module' => 'Academics'],
+
+            // Courses
+            ['name' => 'View Courses', 'slug' => 'courses.view', 'module' => 'Academics'],
+            ['name' => 'Create Courses', 'slug' => 'courses.create', 'module' => 'Academics'],
+            ['name' => 'Edit Courses', 'slug' => 'courses.edit', 'module' => 'Academics'],
             ['name' => 'Manage Courses', 'slug' => 'courses.manage', 'module' => 'Academics'],
+
+            // Course offerings
+            ['name' => 'View Course Offerings', 'slug' => 'offerings.view', 'module' => 'Academics'],
             ['name' => 'Manage Course Offerings', 'slug' => 'offerings.manage', 'module' => 'Academics'],
+
+            // Course registrations
             ['name' => 'Manage Course Registrations', 'slug' => 'registrations.manage', 'module' => 'Academics'],
 
             // Biometric management
@@ -51,69 +79,15 @@ class PermissionSeeder extends Seeder
             ['name' => 'View Reports', 'slug' => 'reports.view', 'module' => 'Reports'],
             ['name' => 'Export Reports', 'slug' => 'reports.export', 'module' => 'Reports'],
             ['name' => 'View Audit Logs', 'slug' => 'audit.view', 'module' => 'Security'],
-
-            // Faculties added by me
-            [
-                'name' => 'View Faculties',
-                'slug' => 'faculties.view',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'Create Faculties',
-                'slug' => 'faculties.create',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'Edit Faculties',
-                'slug' => 'faculties.edit',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'View Departments',
-                'slug' => 'departments.view',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'Create Departments',
-                'slug' => 'departments.create',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'Edit Departments',
-                'slug' => 'departments.edit',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'View Programmes',
-                'slug' => 'programmes.view',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'Create Programmes',
-                'slug' => 'programmes.create',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'Edit Programmes',
-                'slug' => 'programmes.edit',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'View Academic Levels',
-                'slug' => 'levels.view',
-                'module' => 'Institution',
-            ],
-            [
-                'name' => 'Manage Academic Levels',
-                'slug' => 'levels.manage',
-                'module' => 'Institution',
-            ],
         ];
 
         foreach ($permissions as $permission) {
             Permission::updateOrCreate(
                 ['slug' => $permission['slug']],
-                $permission
+                [
+                    'name' => $permission['name'],
+                    'module' => $permission['module'],
+                ]
             );
         }
     }

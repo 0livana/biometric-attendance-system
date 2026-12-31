@@ -78,9 +78,33 @@
     {{-- Academic section --}}
     <div class="sidebar-label">Academic Management</div>
 
-    <a href="#" class="sidebar-link">
-        <span>▤</span> Courses
-    </a>
+    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('academic-sessions.view'))
+        <a href="{{ route('admin.academic-sessions.index') }}"
+        class="sidebar-link">
+            <span>◷</span> Academic Sessions
+        </a>
+    @endif
+
+    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('semesters.view'))
+        <a href="{{ route('admin.semesters.index') }}"
+        class="sidebar-link">
+            <span>▦</span> Semesters
+        </a>
+    @endif
+
+    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('courses.view'))
+        <a href="{{ route('admin.courses.index') }}"
+        class="sidebar-link">
+            <span>▤</span> Course Catalogue
+        </a>
+    @endif
+
+    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('offerings.view'))
+        <a href="{{ route('admin.offerings.index') }}"
+        class="sidebar-link">
+            <span>▥</span> Course Offerings
+        </a>
+    @endif
 
     <a href="#" class="sidebar-link">
         <span>♧</span> Students & Lecturers
