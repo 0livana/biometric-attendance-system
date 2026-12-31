@@ -44,7 +44,8 @@
         </a>
     @endif
 
-    <div class="sidebar-label">Academic Management</div>
+    {{-- Institution section --}}
+    <div class="sidebar-label">Institutional Management</div>
 
     @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('faculties.view'))
         <a href="{{ route('admin.faculties.index') }}"
@@ -52,6 +53,30 @@
             <span>⌂</span> Faculties
         </a>
     @endif
+
+    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('departments.view'))
+        <a href="{{ route('admin.departments.index') }}"
+        class="sidebar-link {{ request()->routeIs('admin.departments.*') ? 'active' : '' }}">
+            <span>▦</span> Departments
+        </a>
+    @endif
+
+    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('programmes.view'))
+        <a href="{{ route('admin.programmes.index') }}"
+        class="sidebar-link {{ request()->routeIs('admin.programmes.*') ? 'active' : '' }}">
+            <span>▤</span> Programmes
+        </a>
+    @endif
+
+    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('levels.view'))
+        <a href="{{ route('admin.levels.index') }}"
+        class="sidebar-link {{ request()->routeIs('admin.levels.*') ? 'active' : '' }}">
+            <span>▥</span> Academic Levels
+        </a>
+    @endif
+
+    {{-- Academic section --}}
+    <div class="sidebar-label">Academic Management</div>
 
     <a href="#" class="sidebar-link">
         <span>▤</span> Courses

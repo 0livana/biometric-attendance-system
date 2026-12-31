@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\FacultyController;
+use App\Http\Controllers\Admin\DepartmentController;
+use App\Http\Controllers\Admin\ProgrammeController;
+use App\Http\Controllers\Admin\AcademicLevelController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'show'])
@@ -81,7 +84,7 @@ Route::prefix('admin')
             ->middleware('permission:users.deactivate')
             ->name('users.destroy');
 
-            // for faculty
+        // Faculty Management
         Route::get('/faculties', [FacultyController::class, 'index'])
             ->middleware('permission:faculties.view')
             ->name('faculties.index');
@@ -93,4 +96,70 @@ Route::prefix('admin')
         Route::put('/faculties/{faculty}', [FacultyController::class, 'update'])
             ->middleware('permission:faculties.edit')
             ->name('faculties.update');
+
+
+        // Department Management
+        Route::get('/departments', [DepartmentController::class, 'index'])
+            ->middleware('permission:departments.view')
+            ->name('departments.index');
+
+        Route::get('/departments/create', [DepartmentController::class, 'create'])
+            ->middleware('permission:departments.create')
+            ->name('departments.create');
+
+        Route::post('/departments', [DepartmentController::class, 'store'])
+            ->middleware('permission:departments.create')
+            ->name('departments.store');
+
+        Route::get('/departments/{department}/edit', [DepartmentController::class, 'edit'])
+            ->middleware('permission:departments.edit')
+            ->name('departments.edit');
+
+        Route::put('/departments/{department}', [DepartmentController::class, 'update'])
+            ->middleware('permission:departments.edit')
+            ->name('departments.update');
+
+
+        // Programme Management
+        Route::get('/programmes', [ProgrammeController::class, 'index'])
+            ->middleware('permission:programmes.view')
+            ->name('programmes.index');
+
+        Route::get('/programmes/create', [ProgrammeController::class, 'create'])
+            ->middleware('permission:programmes.create')
+            ->name('programmes.create');
+
+        Route::post('/programmes', [ProgrammeController::class, 'store'])
+            ->middleware('permission:programmes.create')
+            ->name('programmes.store');
+
+        Route::get('/programmes/{programme}/edit', [ProgrammeController::class, 'edit'])
+            ->middleware('permission:programmes.edit')
+            ->name('programmes.edit');
+
+        Route::put('/programmes/{programme}', [ProgrammeController::class, 'update'])
+            ->middleware('permission:programmes.edit')
+            ->name('programmes.update');
+
+
+        // Academic Level Management
+        Route::get('/levels', [AcademicLevelController::class, 'index'])
+            ->middleware('permission:levels.view')
+            ->name('levels.index');
+
+        Route::get('/levels/create', [AcademicLevelController::class, 'create'])
+            ->middleware('permission:levels.manage')
+            ->name('levels.create');
+
+        Route::post('/levels', [AcademicLevelController::class, 'store'])
+            ->middleware('permission:levels.manage')
+            ->name('levels.store');
+
+        Route::get('/levels/{level}/edit', [AcademicLevelController::class, 'edit'])
+            ->middleware('permission:levels.manage')
+            ->name('levels.edit');
+
+        Route::put('/levels/{level}', [AcademicLevelController::class, 'update'])
+            ->middleware('permission:levels.manage')
+            ->name('levels.update');
     });
