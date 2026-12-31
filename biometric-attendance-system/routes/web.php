@@ -7,6 +7,10 @@ use App\Http\Controllers\Admin\FacultyController;
 use App\Http\Controllers\Admin\DepartmentController;
 use App\Http\Controllers\Admin\ProgrammeController;
 use App\Http\Controllers\Admin\AcademicLevelController;
+use App\Http\Controllers\Admin\AcademicSessionController;
+use App\Http\Controllers\Admin\SemesterController;
+use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\CourseOfferingController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'show'])
@@ -162,4 +166,88 @@ Route::prefix('admin')
         Route::put('/levels/{level}', [AcademicLevelController::class, 'update'])
             ->middleware('permission:levels.manage')
             ->name('levels.update');
+
+        // Academic Sessions
+        Route::middleware('permission:sessions.view')->group(function () {
+            Route::get('/academic-sessions', [AcademicSessionController::class, 'index'])
+                ->name('academic-sessions.index');
+        });
+
+        Route::middleware('permission:sessions.manage')->group(function () {
+            Route::get('/academic-sessions/create', [AcademicSessionController::class, 'create'])
+                ->name('academic-sessions.create');
+
+            Route::post('/academic-sessions', [AcademicSessionController::class, 'store'])
+                ->name('academic-sessions.store');
+
+            Route::get('/academic-sessions/{academicSession}/edit', [AcademicSessionController::class, 'edit'])
+                ->name('academic-sessions.edit');
+
+            Route::put('/academic-sessions/{academicSession}', [AcademicSessionController::class, 'update'])
+                ->name('academic-sessions.update');
+        });
+
+        // Semesters
+        Route::middleware('permission:semesters.view')->group(function () {
+            Route::get('/semesters', [SemesterController::class, 'index'])
+                ->name('semesters.index');
+        });
+
+        Route::middleware('permission:semesters.manage')->group(function () {
+            Route::get('/semesters/create', [SemesterController::class, 'create'])
+                ->name('semesters.create');
+
+            Route::post('/semesters', [SemesterController::class, 'store'])
+                ->name('semesters.store');
+
+            Route::get('/semesters/{semester}/edit', [SemesterController::class, 'edit'])
+                ->name('semesters.edit');
+
+            Route::put('/semesters/{semester}', [SemesterController::class, 'update'])
+                ->name('semesters.update');
+        });
+
+
+        // Course Catalogue
+        Route::middleware('permission:courses.view')->group(function () {
+            Route::get('/courses', [CourseController::class, 'index'])
+                ->name('courses.index');
+        });
+
+        Route::middleware('permission:courses.create')->group(function () {
+            Route::get('/courses/create', [CourseController::class, 'create'])
+                ->name('courses.create');
+
+            Route::post('/courses', [CourseController::class, 'store'])
+                ->name('courses.store');
+        });
+
+        Route::middleware('permission:courses.edit')->group(function () {
+            Route::get('/courses/{course}/edit', [CourseController::class, 'edit'])
+                ->name('courses.edit');
+
+            Route::put('/courses/{course}', [CourseController::class, 'update'])
+                ->name('courses.update');
+        });
+
+        // Course Offerings
+        Route::middleware('permission:offerings.view')->group(function () {
+            Route::get('/offerings', [CourseOfferingController::class, 'index'])
+                ->name('offerings.index');
+        });
+
+        Route::middleware('permission:offerings.manage')->group(function () {
+            Route::get('/offerings/create', [CourseOfferingController::class, 'create'])
+                ->name('offerings.create');
+
+            Route::post('/offerings', [CourseOfferingController::class, 'store'])
+                ->name('offerings.store');
+
+            Route::get('/offerings/{offering}/edit', [CourseOfferingController::class, 'edit'])
+                ->name('offerings.edit');
+
+            Route::put('/offerings/{offering}', [CourseOfferingController::class, 'update'])
+                ->name('offerings.update');
+        });
+        
     });

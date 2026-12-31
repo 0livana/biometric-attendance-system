@@ -32,7 +32,7 @@ class Programme extends Model
 
     public function courseOfferings(): BelongsToMany
     {
-        return $this->belongsToMany(CourseOffering::class)
+        return $this->belongsToMany(CourseOffering::class, 'course_offering_programme')
             ->withTimestamps();
     }
 }

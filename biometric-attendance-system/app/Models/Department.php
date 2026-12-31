@@ -32,4 +32,9 @@ class Department extends Model
     {
         return $this->hasMany(Programme::class);
     }
+
+    public function lecturerProfiles()
+    {
+        return $this->hasMany(LecturerProfile::class);
+    }
 }

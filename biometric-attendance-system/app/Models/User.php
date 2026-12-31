@@ -54,4 +54,14 @@ class User extends Authenticatable
             })
             ->exists();
     }
+
+    public function studentProfile()
+    {
+        return $this->hasOne(StudentProfile::class);
+    }
+
+    public function lecturerProfile()
+    {
+        return $this->hasOne(LecturerProfile::class);
+    }
 }

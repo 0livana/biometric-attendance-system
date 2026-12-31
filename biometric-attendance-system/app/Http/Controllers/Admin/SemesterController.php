@@ -10,14 +10,16 @@ use Illuminate\Validation\Rule;
 
 class SemesterController extends Controller
 {
+    private const SEMESTER_NAMES = [
+        'First Semester',
+        'Second Semester',
+    ];
+
     public function index(Request $request)
     {
         $semesters = Semester::with('academicSession')
             ->when($request->search, function ($query, $search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('code', 'like', "%{$search}%");
-                });
+                $query->where('name', 'like', "%{$search}%");
             })
             ->when($request->academic_session_id, function ($query, $id) {
                 $query->where('academic_session_id', $id);
@@ -51,17 +53,14 @@ class SemesterController extends Controller
                 'required',
                 'exists:academic_sessions,id',
             ],
-            'name' => ['required', 'string', 'max:50'],
-            'code' => [
+            'name' => [
                 'required',
-                'string',
-                'max:30',
-                Rule::unique('semesters', 'code')
+                Rule::in(self::SEMESTER_NAMES),
+                Rule::unique('semesters', 'name')
                     ->where('academic_session_id', $request->academic_session_id),
             ],
             'start_date' => ['required', 'date'],
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
-            'status' => ['required', Rule::in(['planned', 'active', 'closed'])],
         ]);
 
         $session = AcademicSession::findOrFail(
@@ -79,20 +78,29 @@ class SemesterController extends Controller
                 ]);
         }
 
-        if ($validated['status'] === 'active') {
-            $activeSemesterExists = Semester::where(
-                'academic_session_id',
-                $session->id
-            )->where('status', 'active')->exists();
+        $overlappingSemester = Semester::where(
+            'academic_session_id',
+            $session->id
+        )
+            ->whereDate('start_date', '<=', $validated['end_date'])
+            ->whereDate('end_date', '>=', $validated['start_date'])
+            ->exists();
 
-            if ($activeSemesterExists) {
-                return back()
-                    ->withInput()
-                    ->withErrors([
-                        'status' => 'This academic session already has an active semester.',
-                    ]);
-            }
+        if ($overlappingSemester) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'start_date' => 'The semester dates overlap with another semester in this academic session.',
+                ]);
         }
+
+        $today = now()->toDateString();
+
+        $validated['status'] = match (true) {
+            $validated['end_date'] < $today => 'closed',
+            $validated['start_date'] <= $today => 'active',
+            default => 'planned',
+        };
 
         Semester::create($validated);
 
@@ -118,18 +126,15 @@ class SemesterController extends Controller
                 'required',
                 'exists:academic_sessions,id',
             ],
-            'name' => ['required', 'string', 'max:50'],
-            'code' => [
+            'name' => [
                 'required',
-                'string',
-                'max:30',
-                Rule::unique('semesters', 'code')
+                Rule::in(self::SEMESTER_NAMES),
+                Rule::unique('semesters', 'name')
                     ->where('academic_session_id', $request->academic_session_id)
                     ->ignore($semester->id),
             ],
             'start_date' => ['required', 'date'],
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
-            'status' => ['required', Rule::in(['planned', 'active', 'closed'])],
         ]);
 
         $session = AcademicSession::findOrFail(
@@ -147,21 +152,30 @@ class SemesterController extends Controller
                 ]);
         }
 
-        $activeSemesterExists = Semester::where(
+        $overlappingSemester = Semester::where(
             'academic_session_id',
             $session->id
         )
-            ->where('status', 'active')
             ->where('id', '!=', $semester->id)
+            ->whereDate('start_date', '<=', $validated['end_date'])
+            ->whereDate('end_date', '>=', $validated['start_date'])
             ->exists();
 
-        if ($validated['status'] === 'active' && $activeSemesterExists) {
+        if ($overlappingSemester) {
             return back()
                 ->withInput()
                 ->withErrors([
-                    'status' => 'This academic session already has an active semester.',
+                    'start_date' => 'The semester dates overlap with another semester in this academic session.',
                 ]);
         }
+
+        $today = now()->toDateString();
+
+        $validated['status'] = match (true) {
+            $validated['end_date'] < $today => 'closed',
+            $validated['start_date'] <= $today => 'active',
+            default => 'planned',
+        };
 
         $semester->update($validated);
 

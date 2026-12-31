@@ -41,7 +41,22 @@ class CourseOffering extends Model
 
     public function programmes(): BelongsToMany
     {
-        return $this->belongsToMany(Programme::class)
+        return $this->belongsToMany(Programme::class, 'course_offering_programme')
             ->withTimestamps();
+    }
+
+    public function lecturers()
+    {
+        return $this->belongsToMany(
+            LecturerProfile::class,
+            'course_offering_lecturer'
+        )
+            ->withPivot('assigned_by')
+            ->withTimestamps();
+    }
+
+    public function registrations()
+    {
+        return $this->hasMany(CourseRegistration::class);
     }
 }

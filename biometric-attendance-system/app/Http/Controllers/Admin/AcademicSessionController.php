@@ -19,7 +19,7 @@ class AcademicSessionController extends Controller
                 $query->where('status', $status);
             })
             ->withCount('semesters')
-            ->latest('start_date')
+            ->orderByDesc('start_date')
             ->paginate(10)
             ->withQueryString();
 
@@ -34,23 +34,43 @@ class AcademicSessionController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:20', 'unique:academic_sessions,name'],
+            'name' => [
+                'required',
+                'string',
+                'max:20',
+                'unique:academic_sessions,name',
+            ],
             'start_date' => ['required', 'date'],
-            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
-            'status' => ['required', Rule::in(['planned', 'active', 'closed'])],
+            'end_date' => [
+                'required',
+                'date',
+                'after_or_equal:start_date',
+            ],
         ]);
 
-        if ($validated['status'] === 'active') {
-            $alreadyActive = AcademicSession::where('status', 'active')->exists();
+        $overlappingSession = AcademicSession::whereDate(
+            'start_date',
+            '<=',
+            $validated['end_date']
+        )
+            ->whereDate('end_date', '>=', $validated['start_date'])
+            ->exists();
 
-            if ($alreadyActive) {
-                return back()
-                    ->withInput()
-                    ->withErrors([
-                        'status' => 'Another academic session is already active. Close it before activating a new session.',
-                    ]);
-            }
+        if ($overlappingSession) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'start_date' => 'The dates overlap with another academic session.',
+                ]);
         }
+
+        $today = now()->toDateString();
+
+        $validated['status'] = match (true) {
+            $validated['end_date'] < $today => 'closed',
+            $validated['start_date'] <= $today => 'active',
+            default => 'planned',
+        };
 
         AcademicSession::create($validated);
 
@@ -71,24 +91,57 @@ class AcademicSessionController extends Controller
                 'required',
                 'string',
                 'max:20',
-                Rule::unique('academic_sessions', 'name')->ignore($academicSession->id),
+                Rule::unique('academic_sessions', 'name')
+                    ->ignore($academicSession->id),
             ],
             'start_date' => ['required', 'date'],
-            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
-            'status' => ['required', Rule::in(['planned', 'active', 'closed'])],
+            'end_date' => [
+                'required',
+                'date',
+                'after_or_equal:start_date',
+            ],
         ]);
 
-        $hasActiveSession = AcademicSession::where('status', 'active')
-            ->where('id', '!=', $academicSession->id)
+        $overlappingSession = AcademicSession::where(
+            'id',
+            '!=',
+            $academicSession->id
+        )
+            ->whereDate('start_date', '<=', $validated['end_date'])
+            ->whereDate('end_date', '>=', $validated['start_date'])
             ->exists();
 
-        if ($validated['status'] === 'active' && $hasActiveSession) {
+        if ($overlappingSession) {
             return back()
                 ->withInput()
                 ->withErrors([
-                    'status' => 'Another academic session is already active.',
+                    'start_date' => 'The dates overlap with another academic session.',
                 ]);
         }
+
+        // Do not allow date changes that invalidate existing semesters.
+        $hasOutOfRangeSemesters = $academicSession->semesters()
+            ->where(function ($query) use ($validated) {
+                $query->whereDate('start_date', '<', $validated['start_date'])
+                    ->orWhereDate('end_date', '>', $validated['end_date']);
+            })
+            ->exists();
+
+        if ($hasOutOfRangeSemesters) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'start_date' => 'The new session dates would exclude one or more existing semesters. Update those semesters first.',
+                ]);
+        }
+
+        $today = now()->toDateString();
+
+        $validated['status'] = match (true) {
+            $validated['end_date'] < $today => 'closed',
+            $validated['start_date'] <= $today => 'active',
+            default => 'planned',
+        };
 
         $academicSession->update($validated);
 

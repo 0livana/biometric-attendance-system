@@ -12,9 +12,11 @@
             </p>
         </div>
 
-        @if(auth()->user()->hasPermission('semesters.manage'))
+        @if(auth()->user()->hasPermission('semesters.manage') ||
+            auth()->user()->hasRole('super-admin'))
+
             <a href="{{ route('admin.semesters.create') }}"
-               class="btn btn-primary">
+            class="btn btn-primary">
                 Add Semester
             </a>
         @endif
@@ -82,7 +84,6 @@
                     <thead class="table-light">
                         <tr>
                             <th>Semester</th>
-                            <th>Code</th>
                             <th>Academic Session</th>
                             <th>Start Date</th>
                             <th>End Date</th>
@@ -97,8 +98,6 @@
                                 <td class="fw-semibold">
                                     {{ $semester->name }}
                                 </td>
-
-                                <td>{{ $semester->code }}</td>
 
                                 <td>
                                     {{ $semester->academicSession->name }}
@@ -127,17 +126,20 @@
                                 </td>
 
                                 <td class="text-end">
-                                    @if(auth()->user()->hasPermission('semesters.manage'))
+                                    @if(auth()->user()->hasPermission('semesters.manage') ||
+                                        auth()->user()->hasRole('super-admin'))
+
                                         <a href="{{ route('admin.semesters.edit', $semester) }}"
-                                           class="btn btn-sm btn-outline-primary">
+                                        class="btn btn-sm btn-outline-primary">
                                             Edit
                                         </a>
+
                                     @endif
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center text-muted py-4">
+                                <td colspan="6" class="text-center text-muted py-4">
                                     No semesters found.
                                 </td>
                             </tr>

@@ -27,47 +27,26 @@
     <div class="col-md-6">
         <label class="form-label">Semester Name</label>
 
-        <input type="text"
-               name="name"
-               class="form-control @error('name') is-invalid @enderror"
-               placeholder="Example: First Semester"
-               value="{{ old('name', $semester?->name) }}"
-               required>
+        <select name="name"
+                class="form-select @error('name') is-invalid @enderror"
+                required>
+
+            <option value="">Select semester</option>
+
+            <option value="First Semester"
+                @selected(old('name', $semester?->name) === 'First Semester')>
+                First Semester
+            </option>
+
+            <option value="Second Semester"
+                @selected(old('name', $semester?->name) === 'Second Semester')>
+                Second Semester
+            </option>
+
+        </select>
 
         @error('name')
             <div class="invalid-feedback">{{ $message }}</div>
-        @enderror
-    </div>
-
-    <div class="col-md-6">
-        <label class="form-label">Semester Code</label>
-
-        <input type="text"
-               name="code"
-               class="form-control @error('code') is-invalid @enderror"
-               placeholder="Example: FIRST"
-               value="{{ old('code', $semester?->code) }}"
-               required>
-
-        @error('code')
-            <div class="invalid-feedback">{{ $message }}</div>
-        @enderror
-    </div>
-
-    <div class="col-md-6">
-        <label class="form-label">Status</label>
-
-        <select name="status" class="form-select" required>
-            @foreach(['planned', 'active', 'closed'] as $status)
-                <option value="{{ $status }}"
-                    @selected(old('status', $semester?->status ?? 'planned') === $status)>
-                    {{ ucfirst($status) }}
-                </option>
-            @endforeach
-        </select>
-
-        @error('status')
-            <div class="text-danger small">{{ $message }}</div>
         @enderror
     </div>
 
@@ -97,6 +76,15 @@
         @error('end_date')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
+    </div>
+
+    <div class="col-12">
+        <div class="alert alert-info mb-0">
+            <i class="bi bi-info-circle"></i>
+            The semester status is controlled automatically by its start
+            and end dates. It will become active on the start date and
+            close after the end date.
+        </div>
     </div>
 
 </div>

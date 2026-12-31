@@ -17,27 +17,6 @@
     </div>
 
     <div class="col-md-6">
-        <label class="form-label">Status</label>
-
-        <select name="status"
-                class="form-select @error('status') is-invalid @enderror"
-                required>
-
-            @foreach(['planned', 'active', 'closed'] as $status)
-                <option value="{{ $status }}"
-                    @selected(old('status', $session?->status ?? 'planned') === $status)>
-                    {{ ucfirst($status) }}
-                </option>
-            @endforeach
-
-        </select>
-
-        @error('status')
-            <div class="invalid-feedback">{{ $message }}</div>
-        @enderror
-    </div>
-
-    <div class="col-md-6">
         <label class="form-label">Start Date</label>
 
         <input type="date"
@@ -63,6 +42,14 @@
         @error('end_date')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
+    </div>
+
+    <div class="col-12">
+        <div class="alert alert-info mb-0">
+            <i class="bi bi-info-circle"></i>
+            Academic session status is managed automatically using the
+            configured start and end dates.
+        </div>
     </div>
 
 </div>

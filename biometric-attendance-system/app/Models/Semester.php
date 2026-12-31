@@ -3,15 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Semester extends Model
 {
     protected $fillable = [
         'academic_session_id',
         'name',
-        'code',
         'start_date',
         'end_date',
         'status',
@@ -25,12 +22,12 @@ class Semester extends Model
         ];
     }
 
-    public function academicSession(): BelongsTo
+    public function academicSession()
     {
         return $this->belongsTo(AcademicSession::class);
     }
 
-    public function courseOfferings(): HasMany
+    public function courseOfferings()
     {
         return $this->hasMany(CourseOffering::class);
     }

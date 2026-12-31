@@ -10,8 +10,14 @@
             <p class="text-muted mb-0">Manage the university academic calendar.</p>
         </div>
 
-        @if(auth()->user()->hasPermission('sessions.manage'))
-            <!-- Button or edit link -->
+        @if(auth()->user()->hasPermission('sessions.manage') ||
+            auth()->user()->hasRole('super-admin'))
+
+            <a href="{{ route('admin.academic-sessions.create') }}"
+            class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Add Academic Session
+            </a>
+
         @endif
     </div>
 
@@ -102,12 +108,15 @@
                                 </td>
 
                                 <td class="text-end">
-                                    @can('permission', 'sessions.manage')
+                                    @if(auth()->user()->hasPermission('sessions.manage') ||
+                                        auth()->user()->hasRole('super-admin'))
+
                                         <a href="{{ route('admin.academic-sessions.edit', $session) }}"
-                                           class="btn btn-sm btn-outline-primary">
+                                        class="btn btn-sm btn-outline-primary">
                                             Edit
                                         </a>
-                                    @endcan
+
+                                    @endif
                                 </td>
                             </tr>
                         @empty

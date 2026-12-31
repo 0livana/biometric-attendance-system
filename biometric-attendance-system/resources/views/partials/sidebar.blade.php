@@ -78,33 +78,50 @@
     {{-- Academic section --}}
     <div class="sidebar-label">Academic Management</div>
 
-    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('academic-sessions.view'))
+    
+    @if(auth()->user()->hasPermission('sessions.view') ||
+        auth()->user()->hasRole('super-admin'))
+
         <a href="{{ route('admin.academic-sessions.index') }}"
         class="sidebar-link">
-            <span>◷</span> Academic Sessions
+            <i class="bi bi-calendar3"></i>
+            <span>Academic Sessions</span>
         </a>
+
     @endif
 
-    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('semesters.view'))
+    @if(auth()->user()->hasPermission('semesters.view') ||
+        auth()->user()->hasRole('super-admin'))
+
         <a href="{{ route('admin.semesters.index') }}"
         class="sidebar-link">
-            <span>▦</span> Semesters
+            <i class="bi bi-calendar-week"></i>
+            <span>Semesters</span>
         </a>
+
     @endif
 
-    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('courses.view'))
-        <a href="{{ route('admin.courses.index') }}"
-        class="sidebar-link">
-            <span>▤</span> Course Catalogue
+    
+    @if(auth()->user()->hasPermission('courses.view') ||
+        auth()->user()->hasRole('super-admin'))
+
+        <a href="{{ route('admin.courses.index') }}" class="sidebar-link">
+            <i class="bi bi-journal-bookmark"></i>
+            <span>Course Catalogue</span>
         </a>
+
     @endif
 
-    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('offerings.view'))
-        <a href="{{ route('admin.offerings.index') }}"
-        class="sidebar-link">
-            <span>▥</span> Course Offerings
+    @if(auth()->user()->hasPermission('offerings.view') ||
+        auth()->user()->hasRole('super-admin'))
+
+        <a href="{{ route('admin.offerings.index') }}" class="sidebar-link">
+            <i class="bi bi-journal-check"></i>
+            <span>Course Offerings</span>
         </a>
+
     @endif
+
 
     <a href="#" class="sidebar-link">
         <span>♧</span> Students & Lecturers
