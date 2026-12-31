@@ -123,9 +123,51 @@
     @endif
 
 
-    <a href="#" class="sidebar-link">
-        <span>♧</span> Students & Lecturers
-    </a>
+    
+    {{-- Student Management --}}
+    @if(auth()->user()->hasPermission('student-profiles.view') ||
+        auth()->user()->hasRole('super-admin'))
+
+        <a href="{{ route('admin.students.index') }}" class="sidebar-link">
+            <i class="bi bi-people"></i>
+            <span>Student Profiles</span>
+        </a>
+
+    @endif
+
+    {{-- Lecturer Management --}}
+    @if(auth()->user()->hasPermission('lecturer-profiles.view') ||
+        auth()->user()->hasRole('super-admin'))
+
+        <a href="{{ route('admin.lecturers.index') }}" class="sidebar-link">
+            <i class="bi bi-person-badge"></i>
+            <span>Lecturer Profiles</span>
+        </a>
+
+    @endif
+
+    {{-- Course Registration --}}
+    @if(auth()->user()->hasPermission('registrations.view') ||
+        auth()->user()->hasRole('super-admin'))
+
+        <a href="{{ route('admin.registrations.index') }}" class="sidebar-link">
+            <i class="bi bi-journal-check"></i>
+            <span>Course Registrations</span>
+        </a>
+
+    @endif
+
+    {{-- Lecturer Assignments --}}
+    @if(auth()->user()->hasPermission('lecturer-assignments.view') ||
+        auth()->user()->hasRole('super-admin'))
+
+        <a href="{{ route('admin.lecturer-assignments.index') }}" class="sidebar-link">
+            <i class="bi bi-person-workspace"></i>
+            <span>Lecturer Assignments</span>
+        </a>
+
+    @endif
+
 
     <div class="sidebar-label">Attendance</div>
 

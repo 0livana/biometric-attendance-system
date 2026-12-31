@@ -79,6 +79,56 @@ class PermissionSeeder extends Seeder
             ['name' => 'View Reports', 'slug' => 'reports.view', 'module' => 'Reports'],
             ['name' => 'Export Reports', 'slug' => 'reports.export', 'module' => 'Reports'],
             ['name' => 'View Audit Logs', 'slug' => 'audit.view', 'module' => 'Security'],
+
+
+            // Student profiles
+            [
+                'name' => 'View Student Profiles',
+                'slug' => 'student-profiles.view',
+                'module' => 'Students',
+            ],
+            [
+                'name' => 'Manage Student Profiles',
+                'slug' => 'student-profiles.manage',
+                'module' => 'Students',
+            ],
+
+            // Lecturer profiles
+            [
+                'name' => 'View Lecturer Profiles',
+                'slug' => 'lecturer-profiles.view',
+                'module' => 'Lecturers',
+            ],
+            [
+                'name' => 'Manage Lecturer Profiles',
+                'slug' => 'lecturer-profiles.manage',
+                'module' => 'Lecturers',
+            ],
+
+            // Course registrations
+            [
+                'name' => 'View Course Registrations',
+                'slug' => 'registrations.view',
+                'module' => 'Academics',
+            ],
+            [
+                'name' => 'Manage Course Registrations',
+                'slug' => 'registrations.manage',
+                'module' => 'Academics',
+            ],
+
+            // Lecturer assignments
+            [
+                'name' => 'View Lecturer Assignments',
+                'slug' => 'lecturer-assignments.view',
+                'module' => 'Academics',
+            ],
+            [
+                'name' => 'Manage Lecturer Assignments',
+                'slug' => 'lecturer-assignments.manage',
+                'module' => 'Academics',
+            ],
+
         ];
 
         foreach ($permissions as $permission) {

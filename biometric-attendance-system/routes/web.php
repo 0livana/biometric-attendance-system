@@ -11,6 +11,10 @@ use App\Http\Controllers\Admin\AcademicSessionController;
 use App\Http\Controllers\Admin\SemesterController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CourseOfferingController;
+use App\Http\Controllers\Admin\StudentProfileController;
+use App\Http\Controllers\Admin\LecturerProfileController;
+use App\Http\Controllers\Admin\CourseRegistrationController;
+use App\Http\Controllers\Admin\LecturerAssignmentController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'show'])
@@ -250,4 +254,89 @@ Route::prefix('admin')
                 ->name('offerings.update');
         });
         
+
+        // Student Profiles
+        Route::middleware('permission:student-profiles.view')->group(function () {
+            Route::get('/students', [StudentProfileController::class, 'index'])
+                ->name('students.index');
+        });
+
+        Route::middleware('permission:student-profiles.manage')->group(function () {
+            Route::get('/students/create', [StudentProfileController::class, 'create'])
+                ->name('students.create');
+
+            Route::post('/students', [StudentProfileController::class, 'store'])
+                ->name('students.store');
+
+            Route::get('/students/{student}/edit', [StudentProfileController::class, 'edit'])
+                ->name('students.edit');
+
+            Route::put('/students/{student}', [StudentProfileController::class, 'update'])
+                ->name('students.update');
+        });
+
+        // Lecturer Profiles
+        Route::middleware('permission:lecturer-profiles.view')->group(function () {
+            Route::get('/lecturers', [LecturerProfileController::class, 'index'])
+                ->name('lecturers.index');
+        });
+
+        Route::middleware('permission:lecturer-profiles.manage')->group(function () {
+            Route::get('/lecturers/create', [LecturerProfileController::class, 'create'])
+                ->name('lecturers.create');
+
+            Route::post('/lecturers', [LecturerProfileController::class, 'store'])
+                ->name('lecturers.store');
+
+            Route::get('/lecturers/{lecturer}/edit', [LecturerProfileController::class, 'edit'])
+                ->name('lecturers.edit');
+
+            Route::put('/lecturers/{lecturer}', [LecturerProfileController::class, 'update'])
+                ->name('lecturers.update');
+        });
+
+        // Course Registrations
+        Route::middleware('permission:registrations.view')->group(function () {
+            Route::get('/registrations', [CourseRegistrationController::class, 'index'])
+                ->name('registrations.index');
+        });
+
+        Route::middleware('permission:registrations.manage')->group(function () {
+            Route::get('/registrations/create', [CourseRegistrationController::class, 'create'])
+                ->name('registrations.create');
+
+            Route::post('/registrations', [CourseRegistrationController::class, 'store'])
+                ->name('registrations.store');
+
+            Route::patch('/registrations/{registration}/status', [
+                CourseRegistrationController::class,
+                'updateStatus',
+            ])->name('registrations.status');
+        });
+
+        // Lecturer Assignments
+        Route::middleware('permission:lecturer-assignments.view')->group(function () {
+            Route::get('/lecturer-assignments', [
+                LecturerAssignmentController::class,
+                'index',
+            ])->name('lecturer-assignments.index');
+        });
+
+        Route::middleware('permission:lecturer-assignments.manage')->group(function () {
+            Route::get('/lecturer-assignments/create', [
+                LecturerAssignmentController::class,
+                'create',
+            ])->name('lecturer-assignments.create');
+
+            Route::post('/lecturer-assignments', [
+                LecturerAssignmentController::class,
+                'store',
+            ])->name('lecturer-assignments.store');
+
+            Route::delete('/offerings/{offering}/lecturers/{lecturer}', [
+                LecturerAssignmentController::class,
+                'destroy',
+            ])->name('lecturer-assignments.destroy');
+        });
+
     });
