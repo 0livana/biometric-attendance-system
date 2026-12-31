@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\FacultyController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'show'])
@@ -79,4 +80,17 @@ Route::prefix('admin')
         Route::delete('/users/{user}', [UserController::class, 'destroy'])
             ->middleware('permission:users.deactivate')
             ->name('users.destroy');
+
+            // for faculty
+        Route::get('/faculties', [FacultyController::class, 'index'])
+            ->middleware('permission:faculties.view')
+            ->name('faculties.index');
+
+        Route::post('/faculties', [FacultyController::class, 'store'])
+            ->middleware('permission:faculties.create')
+            ->name('faculties.store');
+
+        Route::put('/faculties/{faculty}', [FacultyController::class, 'update'])
+            ->middleware('permission:faculties.edit')
+            ->name('faculties.update');
     });

@@ -46,9 +46,12 @@
 
     <div class="sidebar-label">Academic Management</div>
 
-    <a href="#" class="sidebar-link">
-        <span>⌂</span> Faculties & Departments
-    </a>
+    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('faculties.view'))
+        <a href="{{ route('admin.faculties.index') }}"
+        class="sidebar-link {{ request()->routeIs('admin.faculties.*') ? 'active' : '' }}">
+            <span>⌂</span> Faculties
+        </a>
+    @endif
 
     <a href="#" class="sidebar-link">
         <span>▤</span> Courses

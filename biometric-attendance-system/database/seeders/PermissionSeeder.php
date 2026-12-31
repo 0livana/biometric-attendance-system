@@ -51,6 +51,63 @@ class PermissionSeeder extends Seeder
             ['name' => 'View Reports', 'slug' => 'reports.view', 'module' => 'Reports'],
             ['name' => 'Export Reports', 'slug' => 'reports.export', 'module' => 'Reports'],
             ['name' => 'View Audit Logs', 'slug' => 'audit.view', 'module' => 'Security'],
+
+            // Faculties added by me
+            [
+                'name' => 'View Faculties',
+                'slug' => 'faculties.view',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'Create Faculties',
+                'slug' => 'faculties.create',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'Edit Faculties',
+                'slug' => 'faculties.edit',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'View Departments',
+                'slug' => 'departments.view',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'Create Departments',
+                'slug' => 'departments.create',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'Edit Departments',
+                'slug' => 'departments.edit',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'View Programmes',
+                'slug' => 'programmes.view',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'Create Programmes',
+                'slug' => 'programmes.create',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'Edit Programmes',
+                'slug' => 'programmes.edit',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'View Academic Levels',
+                'slug' => 'levels.view',
+                'module' => 'Institution',
+            ],
+            [
+                'name' => 'Manage Academic Levels',
+                'slug' => 'levels.manage',
+                'module' => 'Institution',
+            ],
         ];
 
         foreach ($permissions as $permission) {

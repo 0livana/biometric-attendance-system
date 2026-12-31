@@ -16,6 +16,10 @@ class RolePermissionSeeder extends Seeder
 
             'ict-admin' => [
                 'users.view',
+                'faculties.view',
+                'departments.view',
+                'programmes.view',
+                'levels.view',
                 'devices.view',
                 'devices.manage',
                 'devices.credentials',
