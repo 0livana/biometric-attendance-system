@@ -45,6 +45,9 @@ class RolePermissionSeeder extends Seeder
 
                 'biometrics.manage',
                 'audit.view',
+
+                'attendance-devices.view',
+                'attendance-devices.manage',
             ],
 
             // Head of Department

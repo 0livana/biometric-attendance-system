@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\LecturerProfileController;
 use App\Http\Controllers\Admin\CourseRegistrationController;
 use App\Http\Controllers\Admin\LecturerAssignmentController;
 use App\Http\Controllers\Admin\AttendanceSessionController;
+use App\Http\Controllers\Admin\AttendanceDeviceController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'show'])
@@ -382,5 +383,68 @@ Route::prefix('admin')
             ->name('attendance-sessions.show');
 
         });
+
+
+        
+        // Attendance Device Management
+
+        Route::middleware('permission:attendance-devices.view')->group(function () {
+            Route::get('/devices', [
+                AttendanceDeviceController::class,
+                'index',
+            ])->name('devices.index');
+        });
+
+        Route::middleware('permission:attendance-devices.manage')->group(function () {
+            Route::get('/devices/create', [
+                AttendanceDeviceController::class,
+                'create',
+            ])->name('devices.create');
+
+            Route::post('/devices', [
+                AttendanceDeviceController::class,
+                'store',
+            ])->name('devices.store');
+        });
+
+        Route::middleware('permission:attendance-devices.view')->group(function () {
+            Route::get('/devices/{device}', [
+                AttendanceDeviceController::class,
+                'show',
+            ])->whereNumber('device')->name('devices.show');
+        });
+
+        Route::middleware('permission:attendance-devices.manage')->group(function () {
+            Route::get('/devices/{device}/edit', [
+                AttendanceDeviceController::class,
+                'edit',
+            ])->whereNumber('device')->name('devices.edit');
+
+            Route::put('/devices/{device}', [
+                AttendanceDeviceController::class,
+                'update',
+            ])->whereNumber('device')->name('devices.update');
+
+            Route::patch('/devices/{device}/activate', [
+                AttendanceDeviceController::class,
+                'activate',
+            ])->whereNumber('device')->name('devices.activate');
+
+            Route::patch('/devices/{device}/deactivate', [
+                AttendanceDeviceController::class,
+                'deactivate',
+            ])->whereNumber('device')->name('devices.deactivate');
+
+            Route::patch('/devices/{device}/revoke', [
+                AttendanceDeviceController::class,
+                'revoke',
+            ])->whereNumber('device')->name('devices.revoke');
+
+            Route::patch('/devices/{device}/rotate-secret', [
+                AttendanceDeviceController::class,
+                'rotateSecret',
+            ])->whereNumber('device')->name('devices.rotate-secret');
+        });
+
 
     });

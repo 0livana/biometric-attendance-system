@@ -35,4 +35,9 @@ class AttendanceRecord extends Model
     {
         return $this->belongsTo(StudentProfile::class, 'student_profile_id');
     }
+
+    public function attendanceDevice()
+    {
+        return $this->belongsTo(AttendanceDevice::class);
+    }
 }

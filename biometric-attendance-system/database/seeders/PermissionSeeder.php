@@ -141,6 +141,19 @@ class PermissionSeeder extends Seeder
                 'module' => 'Attendance',
             ],
 
+            // Attendance device permissions
+            [
+                'name' => 'View Attendance Devices',
+                'slug' => 'attendance-devices.view',
+                'module' => 'Attendance Devices',
+            ],
+
+            [
+                'name' => 'Manage Attendance Devices',
+                'slug' => 'attendance-devices.manage',
+                'module' => 'Attendance Devices',
+            ],
+
         ];
 
         foreach ($permissions as $permission) {

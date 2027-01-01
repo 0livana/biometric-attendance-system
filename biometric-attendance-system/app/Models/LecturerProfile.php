@@ -33,4 +33,14 @@ class LecturerProfile extends Model
             ->withPivot('assigned_by')
             ->withTimestamps();
     }
+
+
+    public function attendanceDevices()
+    {
+        return $this->hasMany(
+            AttendanceDevice::class,
+            'assigned_lecturer_profile_id'
+        );
+    }
+
 }

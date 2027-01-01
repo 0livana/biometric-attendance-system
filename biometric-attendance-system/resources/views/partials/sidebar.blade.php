@@ -26,11 +26,11 @@
         </a>
     @endif
 
-    @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('devices.view'))
+    {{-- @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('devices.view'))
         <a href="{{ url('/admin/devices') }}" class="sidebar-link">
             <span>▣</span> Device Management
         </a>
-    @endif
+    @endif --}}
 
     @if(auth()->user()->hasRole('super-admin') || auth()->user()->hasPermission('biometrics.manage'))
         <a href="{{ url('/admin/biometrics') }}" class="sidebar-link">
@@ -169,8 +169,17 @@
     @endif
 
 
-    <div class="sidebar-label">Attendance</div>
-    
+    <div class="sidebar-label">Attendance Management</div>
+
+    @if(auth()->user()->hasPermission('attendance-devices.view')
+        || auth()->user()->hasRole('super-admin'))
+        <a href="{{ route('admin.devices.index') }}"
+        class="sidebar-link">
+            <i class="bi bi-cpu"></i>
+            <span>Attendance Devices</span>
+        </a>
+    @endif
+
     @if(auth()->user()->hasPermission('attendance-sessions.view') ||
         auth()->user()->hasRole('super-admin'))
 
@@ -181,7 +190,6 @@
         </a>
 
     @endif
-
 
     <a href="#" class="sidebar-link">
         <span>▥</span> Attendance Reports
