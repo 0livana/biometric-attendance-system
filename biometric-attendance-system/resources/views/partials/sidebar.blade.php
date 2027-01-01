@@ -170,10 +170,18 @@
 
 
     <div class="sidebar-label">Attendance</div>
+    
+    @if(auth()->user()->hasPermission('attendance-sessions.view') ||
+        auth()->user()->hasRole('super-admin'))
 
-    <a href="#" class="sidebar-link">
-        <span>◷</span> Attendance Sessions
-    </a>
+        <a href="{{ route('admin.attendance-sessions.index') }}"
+        class="sidebar-link">
+            <i class="bi bi-calendar-check"></i>
+            <span>Attendance Sessions</span>
+        </a>
+
+    @endif
+
 
     <a href="#" class="sidebar-link">
         <span>▥</span> Attendance Reports

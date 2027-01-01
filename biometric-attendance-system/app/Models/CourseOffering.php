@@ -59,4 +59,9 @@ class CourseOffering extends Model
     {
         return $this->hasMany(CourseRegistration::class);
     }
+
+    public function attendanceSessions()
+    {
+        return $this->hasMany(AttendanceSession::class);
+    }
 }

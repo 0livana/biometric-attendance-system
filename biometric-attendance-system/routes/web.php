@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\StudentProfileController;
 use App\Http\Controllers\Admin\LecturerProfileController;
 use App\Http\Controllers\Admin\CourseRegistrationController;
 use App\Http\Controllers\Admin\LecturerAssignmentController;
+use App\Http\Controllers\Admin\AttendanceSessionController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'show'])
@@ -337,6 +338,49 @@ Route::prefix('admin')
                 LecturerAssignmentController::class,
                 'destroy',
             ])->name('lecturer-assignments.destroy');
+        });
+
+
+        
+        // Attendance Session Management
+
+        Route::middleware('permission:attendance-sessions.view')->group(function () {
+
+            Route::get('/attendance-sessions', [
+                AttendanceSessionController::class,
+                'index',
+            ])->name('attendance-sessions.index');
+
+        });
+
+        // Put the static /create route before the dynamic {attendanceSession} route.
+        Route::middleware('permission:attendance-sessions.manage')->group(function () {
+
+            Route::get('/attendance-sessions/create', [
+                AttendanceSessionController::class,
+                'create',
+            ])->name('attendance-sessions.create');
+
+            Route::post('/attendance-sessions', [
+                AttendanceSessionController::class,
+                'store',
+            ])->name('attendance-sessions.store');
+
+            Route::patch('/attendance-sessions/{attendanceSession}/cancel', [
+                AttendanceSessionController::class,
+                'cancel',
+            ])->name('attendance-sessions.cancel');
+
+        });
+
+        Route::middleware('permission:attendance-sessions.view')->group(function () {
+
+            Route::get('/attendance-sessions/{attendanceSession}', [
+                AttendanceSessionController::class,
+                'show',
+            ])->whereNumber('attendanceSession')
+            ->name('attendance-sessions.show');
+
         });
 
     });

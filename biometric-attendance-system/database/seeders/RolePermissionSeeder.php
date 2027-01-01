@@ -37,6 +37,8 @@ class RolePermissionSeeder extends Seeder
                 'courses.view',
                 'offerings.view',
 
+                'attendance-sessions.view',
+
                 'devices.view',
                 'devices.manage',
                 'devices.credentials',
@@ -69,6 +71,8 @@ class RolePermissionSeeder extends Seeder
                 'attendance.view',
                 'attendance.sessions.manage',
                 'reports.view',
+                'attendance-sessions.view',
+                'attendance-sessions.manage',
             ],
 
             // Student

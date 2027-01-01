@@ -129,6 +129,18 @@ class PermissionSeeder extends Seeder
                 'module' => 'Academics',
             ],
 
+
+            [
+                'name' => 'View Scheduled Attendance Sessions',
+                'slug' => 'attendance-sessions.view',
+                'module' => 'Attendance',
+            ],
+            [
+                'name' => 'Manage Scheduled Attendance Sessions',
+                'slug' => 'attendance-sessions.manage',
+                'module' => 'Attendance',
+            ],
+
         ];
 
         foreach ($permissions as $permission) {
